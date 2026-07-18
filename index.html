@@ -1,11 +1,543 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>قبض جدید | ساختمان لاله</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #122019;
+    --bg-soft: #16281f;
+    --surface: #1c3226;
+    --surface-2: #223b2c;
+    --line: #2f4d3b;
+    --ink: #f2ede2;
+    --ink-dim: #b9c4bb;
+    --tulip: #e14957;
+    --tulip-deep: #b23440;
+    --gold: #d6ad4f;
+    --gold-dim: #8a7038;
+    --radius: 18px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(214,173,79,0.10), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(225,73,87,0.10), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: 'Vazirmatn', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 0 48px;
+  }
+
+  .wrap{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 18px 0;
+  }
+
+  /* ===== Header ===== */
+  header{
+    text-align:center;
+    padding: 10px 6px 28px;
+    position: relative;
+  }
+
+  .tulip-mark{
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 14px;
+    display:block;
+  }
+
+  .eyebrow{
+    font-size: 13px;
+    letter-spacing: .5px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  h1{
+    font-size: clamp(24px, 6vw, 32px);
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  header p.sub{
+    color: var(--ink-dim);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .divider{
+    width: 64px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--tulip), var(--gold));
+    border-radius: 3px;
+    margin: 18px auto 0;
+  }
+
+  /* ===== Units grid ===== */
+  .units{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  @media (min-width: 560px){
+    .units{ grid-template-columns: 1fr 1fr; }
+  }
+
+  .unit-card{
+    background: linear-gradient(180deg, var(--surface), var(--surface-2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 16px 14px;
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    position: relative;
+    overflow:hidden;
+  }
+
+  .unit-card::before{
+    content:"";
+    position:absolute;
+    inset-inline-start: 0;
+    top:0; bottom:0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--tulip), var(--gold));
+  }
+
+  .plate{
+    flex: 0 0 auto;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    line-height: 1;
+  }
+
+  .plate small{
+    font-size: 9px;
+    color: var(--ink-dim);
+    margin-bottom: 3px;
+    letter-spacing: .3px;
+  }
+
+  .plate b{
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats{
+    flex: 1 1 auto;
+    display:flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .stat-row{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13.5px;
+  }
+
+  .stat-row .lbl{
+    color: var(--ink-dim);
+    display:flex;
+    align-items:center;
+    gap: 6px;
+  }
+
+  .stat-row .lbl .dot{
+    width:6px; height:6px; border-radius:50%;
+    display:inline-block;
+  }
+
+  .dot.water{ background:#6fb7cf; }
+  .dot.charge{ background: var(--gold); }
+  .dot.total{ background: var(--tulip); }
+
+  .stat-row .val{
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .stat-row.total{
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .stat-row.total .lbl{ color: var(--ink); font-weight:600; }
+  .stat-row.total .val{
+    color: var(--tulip);
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  /* ===== Total banner ===== */
+  .total-banner{
+    margin-top: 30px;
+    background: linear-gradient(135deg, var(--tulip-deep), var(--tulip));
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    text-align:center;
+    box-shadow: 0 12px 30px -14px rgba(225,73,87,0.55);
+  }
+
+  .total-banner .label{
+    font-size: 13px;
+    opacity: .9;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .total-banner .amount{
+    font-size: clamp(30px, 8vw, 40px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .5px;
+  }
+
+  .total-banner .amount span{
+    font-size: 15px;
+    font-weight: 500;
+    margin-inline-start: 6px;
+    opacity: .85;
+  }
+
+  /* ===== Notice ===== */
+  .notice{
+    margin-top: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 18px;
+    font-size: 13.5px;
+    line-height: 2;
+    color: var(--ink-dim);
+    text-align: justify;
+  }
+
+  .notice b{ color: var(--gold); font-weight: 700; }
+
+  /* ===== Card / payment ===== */
+  .pay-card{
+    margin-top: 18px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    display:flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pay-card .row{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .pay-card .name{
+    font-size: 14px;
+    color: var(--ink-dim);
+  }
+
+  .card-number{
+    direction: ltr;
+    font-family: 'Vazirmatn', monospace;
+    font-size: clamp(17px, 5vw, 21px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    justify-content: center;
+    gap: 10px;
+    user-select: all;
+    transition: border-color .15s ease, transform .1s ease;
+    text-align: center;
+  }
+
+  .card-number:hover{ border-color: var(--gold); }
+  .card-number:active{ transform: scale(.98); }
+
+  .card-number svg{
+    width: 18px; height: 18px;
+    flex: 0 0 auto;
+    opacity: .7;
+  }
+
+  .copy-hint{
+    text-align:center;
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    opacity: .8;
+  }
+
+  /* ===== Toast ===== */
+  #toast{
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--gold);
+    color: #1c1608;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    box-shadow: 0 10px 25px -8px rgba(0,0,0,.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    z-index: 50;
+  }
+
+  #toast.show{
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  footer{
+    text-align:center;
+    margin-top: 26px;
+    font-size: 12px;
+    color: var(--ink-dim);
+    opacity: .6;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
 </head>
 <body>
-    hi my name lale 
+
+<div class="wrap">
+
+  <header>
+    <svg class="tulip-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 6C24 6 15 12 15 20C15 24.5 18.5 27 22 27L22 30L26 30L26 27C29.5 27 33 24.5 33 20C33 12 24 6 24 6Z" fill="#e14957"/>
+      <path d="M15 20C15 20 10 18 9 12C9 12 15 11 17 17" fill="#b23440"/>
+      <path d="M33 20C33 20 38 18 39 12C39 12 33 11 31 17" fill="#b23440"/>
+      <path d="M23 30H25V40H23V30Z" fill="#d6ad4f"/>
+    </svg>
+    <h1>ساختمان لاله</h1>
+    <p class="sub">قبض جدید هزینه آب و شارژ ساختمان</p>
+    <div class="divider"></div>
+  </header>
+
+  <section class="units">
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۷</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۲۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۴۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۶۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۸</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۲۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۴۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۶۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۹</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۲۰۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۶۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۸۰۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۱۰</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۱۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۶۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۷۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۱۱</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۲۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۶۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۸۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۱۲</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۲۰۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۶۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۸۰۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۱۳</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۱۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۴۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۵۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۱۴</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۱۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۴۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۵۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۱۵</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۲۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۶۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۸۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۱۶</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۲۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۶۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۸۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۱۷</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۲۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۶۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۸۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+    <div class="unit-card">
+      <div class="plate"><small>واحد</small><b>۱۸</b></div>
+      <div class="stats">
+        <div class="stat-row"><span class="lbl"><span class="dot water"></span>آب مصرفی</span><span class="val">۲۵۰,۰۰۰</span></div>
+        <div class="stat-row"><span class="lbl"><span class="dot charge"></span>شارژ ساختمان</span><span class="val">۶۰۰,۰۰۰</span></div>
+        <div class="stat-row total"><span class="lbl"><span class="dot total"></span>قابل پرداخت</span><span class="val">۸۵۰,۰۰۰</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="total-banner">
+    <div class="label">جمع کل قابل پرداخت این دوره</div>
+    <div class="amount">۹,۰۰۰,۰۰۰<span>تومان</span></div>
+  </div>
+
+  <div class="notice">
+    قابل توجه همسایگان گرامی؛ مبلغ آمده در قبض جدید محاسبه شده است.
+    لطفاً نسبت به پرداخت هزینه آب و شارژ ساختمان اقدام
+    <b>نمایید</b>.
+  </div>
+
+  <div class="pay-card">
+    <div class="row">
+      <span class="name">فرزاد جمشیدی</span>
+      <span class="name">مدیر ساختمان</span>
+    </div>
+    <div class="card-number" id="cardNumber" role="button" tabindex="0" aria-label="کپی شماره کارت">
+      <span id="cardNumberText">6280-2314-6459-1048</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+    </div>
+    <div class="copy-hint">برای کپی شماره کارت، روی آن ضربه بزنید</div>
+  </div>
+
+  <footer>ساختمان لاله &mdash; صورت‌حساب دوره جاری</footer>
+
+</div>
+
+<div id="toast">شماره کارت کپی شد ✓</div>
+
+<script>
+  const cardEl = document.getElementById('cardNumber');
+  const toast = document.getElementById('toast');
+  const cardNumber = document.getElementById('cardNumberText').textContent.trim();
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  async function copyCard(){
+    try{
+      await navigator.clipboard.writeText(cardNumber);
+      showToast('شماره کارت کپی شد ✓');
+    }catch(err){
+      // fallback for older browsers
+      const ta = document.createElement('textarea');
+      ta.value = cardNumber;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('شماره کارت کپی شد ✓'); }
+      catch(e){ showToast('کپی نشد، لطفاً دستی کپی کنید'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  cardEl.addEventListener('click', copyCard);
+  cardEl.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); copyCard(); }
+  });
+</script>
+
 </body>
 </html>
